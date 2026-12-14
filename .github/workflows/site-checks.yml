@@ -1,0 +1,39 @@
+name: Static website checks
+on:
+  push:
+    branches: [feat/russian-bicycle-demo]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: python3 tools/check_site.py
+      - name: Check in fresh Chrome profiles
+        run: CHROME_EXECUTABLE="$(command -v google-chrome)" EVIDENCE_DIR="$RUNNER_TEMP/browser-evidence" node tests/browser-check.cjs
+      - name: Prepare static archive (no publication)
+        run: python3 tools/package_preview.py --source "$GITHUB_SHA" --output "$RUNNER_TEMP/preview-package"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blago-static-preview
+          path: |
+            ${{ runner.temp }}/preview-package/blago-web2-preview.zip
+            ${{ runner.temp }}/preview-package/SHA256SUMS.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-browser-evidence
+          path: ${{ runner.temp }}/browser-evidence
