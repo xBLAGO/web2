@@ -1,0 +1,21 @@
+{
+  "browser": "156.0.8078.79",
+  "edit_through_reset_requests": 0,
+  "page_requests": [
+    "http://127.0.0.1:4173/",
+    "http://127.0.0.1:4173/assets/site.css",
+    "http://127.0.0.1:4173/assets/demo.js",
+    "http://127.0.0.1:4173/",
+    "http://127.0.0.1:4173/assets/site.css",
+    "http://127.0.0.1:4173/assets/demo.js"
+  ],
+  "storage_entries": {
+    "localStorage": 0,
+    "sessionStorage": 0,
+    "databases": 0,
+    "caches": 0,
+    "serviceWorkers": 0
+  },
+  "cookie_count": 0,
+  "exact_match": true
+}
