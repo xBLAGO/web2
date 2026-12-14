@@ -53,3 +53,22 @@ GO: просмотр статического прототипа и решени
 ## Просмотр до публикации
 
 CI сохраняет `blago-static-preview` (ZIP+SHA256SUMS) и `website-browser-evidence`. Архив — только статические файлы из указанного commit, без Git, зависимостей и секретов. PREVIEW_MANIFEST.json указывает версию и SHA256 каждого файла. Распаковать ZIP, запустить в этой папке `python3 -m http.server 8765 --bind 0.0.0.0`; телефон в той же Wi-Fi сети открывает `http://IP-МАКА:8765/`. Данные остаются в памяти страницы. Остановка — Ctrl+C. Это локальный просмотр, не GitHub Pages deployment.
+
+## Зафиксированное evidence
+
+Проверенная реализация: `10e9097c92f2d48771cbb6e5605f3a0fc7a3db3f`, чистая рабочая копия. [Браузерный JSON](evidence/browser-results.json): **149/149 PASS**, Chrome150.0.7871.125, macOS. [CI того же коммита](https://github.com/xBLAGO/web2/actions/runs/49337863225): success. Артефакты запуска доступны в GitHub Actions; исходный SHA отличать от последующих коммитов с evidence.
+
+![Первый экран, телефон 360px](evidence/mobile-hero.png)
+![Предпросмотр, телефон](evidence/mobile-demo-preview.png)
+![Своя просьба после подтверждения, телефон](evidence/mobile-custom-final.png)
+![Первый экран, desktop](evidence/desktop-hero.png)
+![Предпросмотр, desktop](evidence/desktop-demo-preview.png)
+![Карточка после подтверждения, desktop](evidence/desktop-demo-final.png)
+
+Локальный готовый пакет: `.local-artifacts/web2-preview-10e9097/blago-web2-preview.zip` в рабочем каталоге Романа. SHA256: `caf3f95d115a53afcc02f3887e32c8dd7a439d74ddfe3f1ab5f5e92e113d54e2`. Команда на Mac:
+
+```sh
+python3 -m http.server 8765 --bind 0.0.0.0 --directory '/Users/roman/Documents/xBLAGObot/.local-artifacts/web2-preview-10e9097/site'
+```
+
+При текущем Wi-Fi IP Mac: http://192.168.0.193:8765/. После смены сети IP может измениться (`ipconfig getifaddr en0`). Доступ с физического телефона проверяет Роман; это пока NOT EXECUTED.
