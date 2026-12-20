@@ -11,6 +11,19 @@ function check(name, ok, actual) {
   checks.push({ name, status: ok ? 'PASS' : 'FAIL', actual });
   assert.ok(ok, name + ': ' + JSON.stringify(actual));
 }
+async function checkDevanagari(page, selector, name) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send('DOM.enable');
+    await cdp.send('CSS.enable');
+    const { root } = await cdp.send('DOM.getDocument');
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+    const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+    check(name, fonts.some(f => f.isCustomFont && f.familyName === 'Noto Sans Devanagari' && f.glyphCount > 0), fonts);
+  } finally {
+    await cdp.detach();
+  }
+}
 async function server() {
   const child = spawn(process.env.PYTHON || 'python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1', '--directory', root]);
   const logs = [];
@@ -41,6 +54,7 @@ async function run() {
       await page.goto(s.origin + '/');
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState('networkidle');
+      await checkDevanagari(page, '.languages a[lang="hi"]', name + '_hindi_switch_font');
       check(name + '_russian_primary', await page.locator('html').getAttribute('lang') === 'ru', 'ru');
       const cta = page.getByRole('link', { name: 'Посмотреть, как это работает' });
       const box = await cta.boundingBox();
@@ -124,6 +138,11 @@ async function run() {
     for (const route of routePaths) {
       const response = await page.goto(s.origin + '/' + route);
       await page.evaluate(() => document.fonts.ready);
+      if (route === 'in/index.html') {
+        await checkDevanagari(page, 'main h1', 'hindi_heading_font');
+        await checkDevanagari(page, 'main .lead', 'hindi_text_font');
+        await page.screenshot({ path: path.join(out, 'mobile-hindi.png') });
+      }
       check('route_' + route, response.status() === 200 && await page.locator('h1').count() === 1, { status: response.status(), title: await page.title() });
       check('width_' + route, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await page.evaluate(() => document.documentElement.scrollWidth));
       const langLinks = await page.locator('.languages a').evaluateAll(links => links.map(a => ({ href: a.href, lang: a.lang })));

@@ -15,3 +15,13 @@ h1,h2,h3{overflow-wrap:anywhere}.main-nav,.languages{flex-wrap:wrap}.bike-scene{
 .button{overflow-wrap:anywhere}
 @media(max-width:760px){.demo-actions .button{flex:1 1 100%;min-width:0}}
 .step-rail li{min-width:0;overflow-wrap:anywhere;padding-right:8px}
+
+/* Keep the Hindi switch and summaries legible on systems without Devanagari. */
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("../fonts/NotoSansDevanagari/NotoSansDevanagari-Regular.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF;
+}
+:lang(hi) { font-family: "Noto Sans Devanagari", Arial, sans-serif }
+h1:lang(hi) { letter-spacing: normal; line-height: 1.35 }
