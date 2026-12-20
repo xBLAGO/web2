@@ -5,12 +5,16 @@ import os
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
-DATE='2026-12-14'
+if __package__:
+ from . import discovery
+else:
+ import discovery
+
 TEXT={
 'ru':{
- 'name':'БЛАГО','tagline':'Помощь начинается<br>с разговора.','eyebrow':'Люди, которым не всё равно',
- 'lead':'Расскажите, с чем нужна помощь. БЛАГО поможет сформулировать просьбу и выбрать, кому её показать.',
- 'cta':'Посмотреть, как это работает','fine':'Без регистрации. На вымышленном примере.',
+ 'name':'БЛАГО','tagline':'Помощь начинается<br>с разговора.','eyebrow':'БЛАГО · Взаимопомощь',
+ 'lead':'В проекте БЛАГО мы разрабатываем личного ИИ-агента для взаимопомощи. Попробуйте составить просьбу о ремонте велосипеда и посмотрите, что увидит сосед.',
+ 'cta':'Посмотреть, как это работает','fine':'Вымышленный пример без регистрации и отправки.',
  'nav':['Как это работает','Зачем БЛАГО','Что уже работает'],'skip':'К содержанию',
  'scene':'Цепь всё время слетает…','scene_tag':'Знакомая история','scene_label':'Небольшое дело. Настоящая польза.',
  'scene_caption':'Не новый велосипед. Немного внимания и чей-то навык.',
@@ -50,14 +54,14 @@ TEXT={
  ['Открыто на сайте','Пройти этот пример','Любой посетитель может изменить просьбу и увидеть её глазами соседа. Регистрация, ИИ-модель и настоящий получатель для этого не нужны.'],
  ['Закрытые испытания','Проверить путь взаимопомощи','В отчётах о вымышленных аккаунтах проверены вход, выбор адресата, отзыв подтверждения и помощь с двумя подтверждениями результата. Это не общедоступное приложение.'],
  ['Цель разработки','Больше возможностей для каждого','Персональный агент, надёжная память и координация потребностей, знаний и ресурсов равноправных участников. Общий запуск ещё не объявлен.']],
- 'checked':'Источники сверены 14 декабря 2026. Доступного всем входа в приложение сейчас не подтверждено.',
+ 'checked':'На этом сайте можно пройти демонстрацию. Публичный запуск приложения пока не объявлен.',
  'about_title':'Больше, чем<br>одна просьба.',
  'about_text':'Долгосрочная цель БЛАГО — справедливое распределение помощи, знаний и ресурсов между равноправными участниками. Начинаем с понятного: человек говорит о потребности, сам выбирает, что показать, а другой добровольно откликается.',
  'description':'Описание проекта','code':'Репозиторий проекта','roadmap':'Сценарий интерфейса в issue #55',
  'footer':'Создаём условия для добровольной взаимопомощи. Участие и раскрытие сведений остаются выбором человека.',
  'footer_copy':'БЛАГО / BLAGO · проект в разработке','access':'Как попробовать','finance':'О ранних материалах',
  'article_titles':{'description':'Зачем мы создаём БЛАГО','access':'Как попробовать БЛАГО','finance':'О деньгах и ранних материалах','notfound':'Такой страницы здесь нет'},
- 'description_lead':'Люди могут быть полезны друг другу задолго до того, как появятся сложные платформы. БЛАГО ищет простой и добровольный способ соединить потребность с возможностью помочь.',
+ 'description_lead':'БЛАГО (BLAGO) — проект добровольной взаимопомощи. Наша цель — создать децентрализованное сообщество, в котором равноправные участники помогают друг другу делом, знаниями и ресурсами.',
  'description_body':[
  ['От разговора — к делу','Можно рассказать о потребности своими словами: научиться паять, одолжить инструмент, помочь соседу с ремонтом. Персональный ИИ-агент задуман как помощник в формулировке, а не как распорядитель чужих данных или ресурсов.'],
  ['Человек принимает решение','Упоминание навыка или вещи не означает согласия поделиться ими. Личные слова не публикуются автоматически. Для отправки просьбы человек должен увидеть её текст, выбрать аудиторию и явно подтвердить своё решение. Взаимопомощь не даёт права ранжировать достоинство людей.'],
@@ -71,9 +75,9 @@ TEXT={
  'noscript':'Для интерактивного примера нужен JavaScript. Описание проекта и все ссылки доступны без него.',
 },
 'en':{
- 'name':'BLAGO','tagline':'Help begins<br>with a conversation.','eyebrow':'People who care',
- 'lead':'Tell us what you need help with. BLAGO helps you shape a request and choose who can see it.',
- 'cta':'See how it works','fine':'No registration. A fictional example.',
+ 'name':'BLAGO','tagline':'Help begins<br>with a conversation.','eyebrow':'BLAGO · Mutual aid',
+ 'lead':'BLAGO is developing a personal AI assistant for mutual aid. Try drafting a bicycle repair request and see what a neighbour would read.',
+ 'cta':'See how it works','fine':'Fictional example. No sign-up or real messages.',
  'nav':['How it works','Why BLAGO','What works today'],'skip':'Skip to content',
  'scene':'The chain keeps slipping…','scene_tag':'An everyday story','scene_label':'A small act. A real difference.',
  'scene_caption':'Not a new bicycle. A little attention and someone’s skill.',
@@ -113,14 +117,14 @@ TEXT={
  ['Open on this site','Try this example','Anyone can edit the request and see it from a neighbour’s perspective. No account, AI model or real recipient is needed.'],
  ['Closed tests','Test a complete help cycle','Reports on fictional accounts cover login, recipient selection, withdrawn confirmation and a help cycle confirmed by both people. This is not a publicly available application.'],
  ['In development','More possibilities for everyone','A personal agent, reliable memory and coordination of needs, knowledge and resources among equal participants. A general launch has not been announced.']],
- 'checked':'Sources checked on 14 December 2026. A publicly accessible application login has not been verified.',
+ 'checked':'This site offers the demo. A public launch of the application has not been announced.',
  'about_title':'More than<br>one request.',
  'about_text':'BLAGO’s long-term aim is a fair distribution of help, knowledge and resources among equals. We start with something understandable: a person describes a need, chooses what to share, and another person voluntarily responds.',
  'description':'Project description','code':'Project repository','roadmap':'Interface scenario in issue #55',
  'footer':'Creating conditions for voluntary mutual help. Participation and sharing personal information remain a person’s choice.',
  'footer_copy':'BLAGO · a project in development','access':'How to try it','finance':'About earlier materials',
  'article_titles':{'description':'Why we are building BLAGO','access':'How to try BLAGO','finance':'Money and earlier materials','notfound':'This page is not here'},
- 'description_lead':'People can help each other long before complex platforms exist. BLAGO looks for a simple, voluntary way to connect a need with an opportunity to help.',
+ 'description_lead':'BLAGO is a voluntary mutual aid project. Our goal is a decentralised community where people participate as equals and help each other by sharing time, skills and resources.',
  'description_body':[
  ['From conversation to action','Describe a need in ordinary words: learning to solder, borrowing a tool or helping a neighbour with a repair. The personal AI agent is intended to help formulate it, not to control other people’s data or resources.'],
  ['A person makes the decision','Mentioning a skill or possession does not mean consenting to share it. Personal words are not published automatically. Sending a request requires seeing its text, choosing an audience and explicitly confirming. Mutual help must not turn into a hierarchy of human worth.'],
@@ -133,18 +137,23 @@ TEXT={
  'notfound_lead':'The address may have changed. Start with the demonstration or the project description.',
  'noscript':'The interactive example requires JavaScript. The project description and links work without it.',
 }}
-HOME={'ru':'index.html','en':'en/index.html','hi':'in/index.html'}
-KINDS={'home':'home','description':'description','investors':'finance','log':'access'}
-ROUTES={'index.html':('ru','home'),'ru/index.html':('ru','home'),'en/index.html':('en','home'),'in/index.html':('hi','home'),'en/en_home/index.html':('en','home'),'404.html':('ru','notfound')}
-for directory,lang in [('ru','ru'),('en','en'),('in','hi')]:
- for suffix,kind in KINDS.items():
-  if directory=='en' and suffix=='home':continue
-  ROUTES[f'{directory}/{directory}_{suffix}/index.html']=(lang,kind)
+# Retain former home paths without presenting copies as distinct search results.
+ROUTES = {
+ **discovery.PAGES,
+ 'ru/index.html': ('ru', 'home'), 'ru/ru_home/index.html': ('ru', 'home'),
+ 'en/en_home/index.html': ('en', 'home'), 'in/in_home/index.html': ('hi', 'home'),
+ '404.html': ('ru', 'notfound'),
+}
+
 def esc(s):return html.escape(s,quote=True)
-def rel(path,current):return os.path.relpath(path,Path(current).parent).replace(os.sep,'/')
+def rel(path,current):
+ # Pages may serve 404.html from any depth, including unknown nested URLs.
+ if current == '404.html':
+  return '/' + path
+ return os.path.relpath(path,Path(current).parent).replace(os.sep,'/')
 def local(current,lang,kind='home',anchor=''):
- target=HOME[lang] if kind=='home' else f'{"in" if lang=="hi" else lang}/{"in" if lang=="hi" else lang}_{"investors" if kind=="finance" else "log" if kind=="access" else "description"}/index.html'
- return rel(target,current)+anchor
+ path=rel(discovery.page_path(lang,kind),current).removesuffix('index.html')
+ return (path or './')+anchor
 def button(label,href=None,action=None,secondary=False):
  cls='button'+(' secondary' if secondary else '')
  return f'<a class="{cls}" href="{href}">{esc(label)} <span aria-hidden="true">↗</span></a>' if href else f'<button type="button" class="{cls}" data-action="{action}">{esc(label)}</button>'
@@ -153,7 +162,17 @@ def header(t,current,lang,kind):
  langs=''.join(f'<a href="{local(current,l,kind if kind!="notfound" else "home")}" lang="{l}" hreflang="{l}"'+(' aria-current="page"' if l==lang else '')+f'>{label}</a>' for l,label in [('ru','Русский'),('en','EN'),('hi','हिन्दी')])
  return f'<div class="wrap"><header class="site-header"><a class="brand" href="{local(current,lang)}"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">БЛАГО <small>BLAGO</small></span></a><nav class="main-nav" aria-label="{"Главная навигация" if lang=="ru" else "Main navigation"}">{nav}</nav><nav class="languages" aria-label="{"Язык" if lang=="ru" else "Language"}">{langs}</nav></header></div>'
 def resources(t,current,lang):
- return f'<div class="resource-links"><a href="{local(current,lang,"description")}">{t["description"]} ↗</a><a href="https://github.com/xBLAGO/space" rel="noreferrer">{t["code"]} ↗</a><a href="https://github.com/xBLAGO/space/issues/55" rel="noreferrer">{t["roadmap"]} ↗</a></div>'
+ labels = {'ru': 'Принципы БЛАГО', 'en': 'Project principles (Russian)', 'hi': 'परियोजना के सिद्धांत (रूसी)'}
+ links = [(discovery.VISION, labels[lang]),
+          (discovery.SOURCE, t['code'] if lang!='hi' else 'प्रोजेक्ट का कोड'),
+          (discovery.SOURCE+'/issues/55', t['roadmap'] if lang!='hi' else 'इंटरफ़ेस का प्रस्ताव'),
+          (discovery.RESEARCH, discovery.ARCHIVE_LABEL[lang])]
+ result = ''
+ if ROUTES[current][1] != 'description':
+  label = t['description'] if lang!='hi' else 'परियोजना का उद्देश्य'
+  result = f'<a href="{local(current,lang,"description")}">{label} ↗</a>'
+ result += ''.join(f'<a href="{url}" rel="noreferrer">{label} ↗</a>' for url,label in links)
+ return f'<div class="resource-links">{result}</div>'
 def demo(t):
  return f'''<section id="demo" class="demo-section" aria-labelledby="demo-heading" data-demo data-default-text="{esc(t['request'])}">
  <div class="wrap"><div class="section-head"><div><span class="section-num">01 / {"ПОПРОБУЙТЕ" if t is TEXT['ru'] else 'TRY IT'}</span><h2 id="demo-heading">{t['demo_title']}</h2></div><p class="demo-intro">{t['notice']}</p></div>
@@ -166,7 +185,7 @@ def demo(t):
  <div data-panel="confirmed" hidden><p class="demo-kicker">{t['received_label']}</p><h3 tabindex="-1" data-focus>{t['neighbor_title']}</h3><p class="audience">{t['audience']}</p><article class="request-card"><p class="card-label">{t['card_label']}</p><p class="request-text" data-final-text></p></article><div class="reply-example"><span class="avatar" aria-hidden="true">↗</span><p><span class="speaker">{t['volunteer_label']}</span>{t['volunteer']}</p></div><p class="small-note">{t['end_note']}</p><div class="demo-actions">{button(t['restart'],action='reset')}{button(t['learn'],href='#about',secondary=True)}</div></div>
  </div></div><p class="demo-status" role="status" aria-live="polite" data-announcement></p><p class="demo-notice">{t['demo_bottom']}</p><noscript><p>{t['noscript']}</p></noscript></div></section>'''
 def home(t,current,lang):
- return f'''<main id="main"><div class="wrap"><section class="hero" aria-labelledby="hero-heading"><div><p class="eyebrow">{t['eyebrow']}</p><h1 id="hero-heading">{t['tagline']}</h1><p class="hero-copy">{t['lead']}</p>{button(t['cta'],href='#demo')}<p class="hero-fine">{t['fine']}</p></div><figure class="bike-scene" style=""><div class="bike-mat"><img src="{rel('img/bicycle.svg',current)}" width="760" height="550" alt="{"Детский велосипед, которому нужно поправить цепь" if lang=="ru" else "A child’s bicycle with a chain that needs adjusting"}"></div><div class="scene-note"><span>{t['scene_tag']}</span>{t['scene']}</div><span class="scene-label">{t['scene_label']}</span><figcaption class="scene-caption">{t['scene_caption']}</figcaption></figure></section><div class="promise-strip">{''.join('<span><i class="dot" aria-hidden="true"></i>'+p+'</span>' for p in t['promises'])}</div></div>
+ return f'''<main id="main"><div class="wrap"><section class="hero" aria-labelledby="hero-heading"><div><p class="eyebrow">{t['eyebrow']}</p><h1 id="hero-heading">{t['tagline']}</h1><p class="hero-copy">{t['lead']}</p>{button(t['cta'],href='#demo')}<p class="hero-fine">{t['fine']}</p></div><figure class="bike-scene"><div class="bike-mat"><img src="{rel('img/bicycle.svg',current)}" width="760" height="550" alt="{"Детский велосипед, которому нужно поправить цепь" if lang=="ru" else "A child’s bicycle with a chain that needs adjusting"}"></div><div class="scene-note"><span>{t['scene_tag']}</span>{t['scene']}</div><span class="scene-label">{t['scene_label']}</span><figcaption class="scene-caption">{t['scene_caption']}</figcaption></figure></section><div class="promise-strip">{''.join('<span><i class="dot" aria-hidden="true"></i>'+p+'</span>' for p in t['promises'])}</div></div>
  {demo(t)}
  <section id="why" class="section wrap"><div class="section-head"><div><span class="section-num">02 / {"ЗАЧЕМ БЛАГО" if lang=="ru" else 'WHY BLAGO'}</span><h2>{t['why_title']}</h2></div><p>{t['why_lead']}</p></div><div class="values">{''.join(f'<article class="value"><p class="value-index">0{i+1}</p><h3>{row[0]}</h3><p>{row[1]}</p></article>' for i,row in enumerate(t['values']))}</div></section>
  <section class="section privacy-section"><div class="wrap"><div class="section-head"><div><span class="section-num">03 / {"КТО УВИДИТ ПРОСЬБУ" if lang=="ru" else 'WHO SEES THE REQUEST'}</span><h2>{t['privacy_title']}</h2></div><p>{t['privacy_lead']}</p></div><div class="privacy-comparison"><div class="privacy-quote"><p class="eyebrow">{t['private_label']}</p><blockquote>«{t['first']}»</blockquote></div><div class="privacy-quote public"><p class="eyebrow">{t['public_label']}</p><blockquote>«{t['request']}»</blockquote><p class="audience">{t['audience']}</p></div></div><p class="privacy-explanation">{t['privacy_body']}</p></div></section>
@@ -182,29 +201,46 @@ def hindi(current,kind):
  titles={'home':'एक-दूसरे की मदद के लिए BLAGO','description':'BLAGO का उद्देश्य','access':'BLAGO को कैसे देखें','finance':'पुरानी सामग्री के बारे में'}
  title=titles[kind]
  summary='BLAGO ऐसा प्रोजेक्ट है जिसमें लोग अपनी ज़रूरतें बता सकें और अपनी इच्छा से दूसरों की मदद कर सकें। निजी बातचीत अपने आप सार्वजनिक नहीं होती। व्यक्ति तय करता है कि कौन-सा अनुरोध किसे दिखाना है।'
- detail={'home':'साइकिल की मरम्मत का उदाहरण काल्पनिक है। कोई संदेश किसी को नहीं भेजा जाता। रूसी और अंग्रेज़ी में पूरा इंटरैक्टिव उदाहरण उपलब्ध है।','description':'लक्ष्य बराबरी के आधार पर मदद, ज्ञान और संसाधनों तक न्यायपूर्ण पहुँच है। किसी कौशल या वस्तु का ज़िक्र उसे साझा करने की सहमति नहीं है।','access':'सार्वजनिक ऐप के लिए सत्यापित लॉगिन उपलब्ध नहीं है। इस वेबसाइट का उदाहरण बिना पंजीकरण चलता है। बंद परीक्षण काल्पनिक प्रतिभागियों के साथ होते हैं।','finance':'पुराने TOKEN और निवेश पृष्ठ अब लागू नहीं हैं। यहाँ टोकन खरीदने, धन भेजने या निवेश करने की पेशकश नहीं है। शुरुआती परीक्षण बिना वित्तीय लेन-देन के हैं।'}[kind]
- return f'<main id="main" class="wrap"><article class="article"><p class="eyebrow">BLAGO / БЛАГО</p><h1>{title}</h1><p class="lead">{summary}</p><p>{detail}</p><p class="route-note">यह संक्षिप्त हिंदी परिचय है, पूरा अनुवाद नहीं। विस्तृत सामग्री और प्रदर्शन रूसी तथा अंग्रेज़ी में हैं।</p><div class="demo-actions">{button("रूसी में उदाहरण देखें",href=local(current,"ru","home","#demo"))}{button("View the English example",href=local(current,"en","home","#demo"),secondary=True)}</div><p class="checked-date">स्रोतों की जाँच: 14 दिसंबर 2026।</p><div class="resource-links"><a href="https://github.com/xBLAGO/space" rel="noreferrer">प्रोजेक्ट का कोड ↗</a><a href="https://github.com/xBLAGO/space/issues/55" rel="noreferrer">इंटरफ़ेस का प्रस्ताव ↗</a></div></article></main>'
+ detail={'home':'साइकिल की मरम्मत का उदाहरण काल्पनिक है। कोई संदेश किसी को नहीं भेजा जाता। रूसी और अंग्रेज़ी में पूरा इंटरैक्टिव उदाहरण उपलब्ध है।','description':'लक्ष्य एक विकेंद्रीकृत समुदाय बनाना है जहाँ सभी को मदद, ज्ञान और संसाधनों तक समान पहुँच मिले। निजी एआई सहायक का उद्देश्य अनुरोध तैयार करने में मदद करना है। किसी कौशल या वस्तु का ज़िक्र उसे साझा करने की सहमति नहीं है।','access':'सार्वजनिक ऐप के लिए सत्यापित लॉगिन उपलब्ध नहीं है। इस वेबसाइट का उदाहरण बिना पंजीकरण चलता है। बंद परीक्षण काल्पनिक प्रतिभागियों के साथ होते हैं।','finance':'पुराने TOKEN और निवेश पृष्ठ अब लागू नहीं हैं। यहाँ टोकन खरीदने, धन भेजने या निवेश करने की पेशकश नहीं है। शुरुआती परीक्षण बिना वित्तीय लेन-देन के हैं।'}[kind]
+ return f'<main id="main" class="wrap"><article class="article"><p class="eyebrow">BLAGO / БЛАГО</p><h1>{title}</h1><p class="lead">{summary}</p><p>{detail}</p><p class="route-note">यह संक्षिप्त हिंदी परिचय है, पूरा अनुवाद नहीं। विस्तृत सामग्री और प्रदर्शन रूसी तथा अंग्रेज़ी में हैं।</p><div class="demo-actions">{button("रूसी में उदाहरण देखें",href=local(current,"ru","home","#demo"))}{button("View the English example",href=local(current,"en","home","#demo"),secondary=True)}</div><p class="checked-date">ऐप के सार्वजनिक लॉन्च की घोषणा अभी नहीं हुई है।</p>{resources(None,current,"hi")}</article></main>'
 def render(current,lang,kind):
  t=TEXT['ru' if lang=='hi' else lang]
  if lang=='hi':
   # Hindi routes are explicitly labelled summaries; no mixed-language hidden demo.
-  navt=dict(t,nav=['रूसी में उदाहरण','परियोजना का उद्देश्य','विकास की स्थिति'])
+  navt=dict(t,nav=['रूसी में उदाहरण','परियोजना का उद्देश्य','रूसी में प्रगति'])
   top=header(navt,current,'hi',kind).replace(local(current,'hi','home','#demo'),local(current,'ru','home','#demo')).replace(local(current,'hi','home','#why'),local(current,'hi','description')).replace(local(current,'hi','home','#status'),local(current,'ru','home','#status'))
-  body=hindi(current,kind);title='BLAGO — एक-दूसरे की मदद';description='ज़रूरतों और स्वैच्छिक मदद को जोड़ने के लिए विकसित होता प्रोजेक्ट।'
+  body=hindi(current,kind)
  else:
   top=header(t,current,lang,kind);body=home(t,current,lang) if kind=='home' else article(t,current,lang,kind)
-  title=('БЛАГО — помощь начинается с разговора' if lang=='ru' else 'BLAGO — help begins with a conversation') if kind=='home' else t['article_titles'][kind]+' / BLAGO'
-  description=t['lead'] if kind=='home' else t[kind+'_lead']
  csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"
- canonical='https://xblago.space/'+('' if current=='index.html' else current.removesuffix('index.html'))
  footer=f'<footer class="site-footer wrap"><div><p class="footer-copy">{t["footer_copy"] if lang!="hi" else "BLAGO · विकास में एक प्रोजेक्ट"}</p><p class="footer-note">{t["footer"] if lang!="hi" else "भागीदारी और जानकारी साझा करना व्यक्ति का अपना निर्णय है।"}</p></div><div class="footer-links"><a href="{local(current,lang,"access")}">{t["access"] if lang!="hi" else "कैसे देखें"}</a><a href="{local(current,lang,"finance")}">{t["finance"] if lang!="hi" else "पुरानी सामग्री"}</a><a href="https://github.com/xBLAGO/web2" rel="noreferrer">GitHub ↗</a></div></footer>'
  script=f'<script src="{rel("js/demo.js",current)}" defer></script>' if lang!='hi' and kind=='home' else ''
  return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{esc(csp)}"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="{esc(description)}"><title>{esc(title)}</title><link rel="canonical" href="{canonical}"><link rel="icon" type="image/png" href="{rel("favicon.png",current)}"><link rel="stylesheet" href="{rel("css/site.css",current)}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:image" content="https://xblago.space/img/newLOGO.png">{script}</head><body><a class="skip-link" href="#main">{t["skip"] if lang!="hi" else "मुख्य सामग्री"}</a>{top}{body}{footer}</body></html>
-'''.replace(' style=""','')
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{esc(csp)}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#193f32">
+{discovery.metadata(lang,kind)}
+<link rel="icon" type="image/png" href="{rel("favicon.png",current)}">
+<link rel="apple-touch-icon" href="{rel("favicon.png",current)}">
+<link rel="stylesheet" href="{rel("css/site.css",current)}">
+{script}
+</head>
+<body><a class="skip-link" href="#main">{t["skip"] if lang!="hi" else "मुख्य सामग्री"}</a>{top}{body}{footer}</body></html>
+'''
+
+def output_files():
+ for current, (lang, kind) in ROUTES.items():
+  yield current, render(current,lang,kind)
+ yield from discovery.directory_files().items()
+
 def main():
- for path,(lang,kind) in ROUTES.items():
-  p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(render(path,lang,kind))
- (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://xblago.space/{"" if p=="index.html" else p.removesuffix("index.html")}</loc><lastmod>{DATE}</lastmod></url>\n' for p in ROUTES if p!='404.html')+'</urlset>\n')
- print(json.dumps({'pages':len(ROUTES),'languages':{'ru':'full','en':'full','hi':'labelled summary'},'cname':'UNCHANGED'}))
+ for path, content in output_files():
+  p=ROOT/path
+  p.parent.mkdir(parents=True,exist_ok=True)
+  p.write_text(content, encoding='utf-8')
+ print(json.dumps({'pages':len(ROUTES),'canonical':len(discovery.PAGES),'languages':{'ru':'full','en':'full','hi':'labelled summary'}}))
 if __name__=='__main__':main()

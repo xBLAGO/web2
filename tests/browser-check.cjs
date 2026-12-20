@@ -142,6 +142,37 @@ async function run() {
     const csp = await page.evaluate(async () => { try { await fetch('/privacy-probe', { method: 'POST', body: 'NON_USER_CSP_TEST' }); return false; } catch { return true; } });
     check('CSP_blocks_even_same_origin_data_submission', csp, true);
     await context.close();
+    // Crawl the actual sitemap without JavaScript, including language variants.
+    const crawler = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+    const plain = await crawler.newPage();
+    const paths = [];
+    plain.on('request', request => paths.push(request.url()));
+    const sitemap = await (await crawler.request.get(s.origin + '/sitemap.xml')).text();
+    const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+    check('sitemap_has_twelve_unique_pages', urls.length === 12 && new Set(urls).size === 12, urls);
+    for (const url of urls) {
+      const path = new URL(url).pathname;
+      const response = await plain.goto(s.origin + path);
+      check('static_content_' + path, response.status() === 200 && await plain.locator('main h1').isVisible()
+        && (await plain.locator('main').innerText()).trim().length > 120, response.status());
+      const canonical = await plain.locator('head link[rel=canonical]').getAttribute('href');
+      const data = JSON.parse(await plain.locator('head script[type="application/ld+json"]').textContent());
+      check('static_identity_' + path, canonical === url && data['@graph'].some(item => item['@id'] === url + '#webpage'
+        && item.url === url) && await plain.locator('head link[hreflang]').count() === 4, canonical);
+    }
+    check('crawler_resources_local', paths.every(url => new URL(url).origin === s.origin), paths);
+    for (const file of ['robots.txt', 'llms.txt', 'img/share-ru.png', 'img/share-en.png', 'img/share-hi.png']) {
+      const resource = await crawler.request.get(s.origin + '/' + file);
+      check('static_asset_' + file, resource.status() === 200 && (await resource.body()).length > 0, resource.status());
+    }
+    // Pages serves 404.html at the originally requested, possibly nested address.
+    await plain.route('**/missing/nested/page', route => route.fulfill({
+      path: path.join(root, '404.html'), contentType: 'text/html', status: 404,
+    }));
+    await plain.goto(s.origin + '/missing/nested/page');
+    const recovery = await plain.locator('a.brand').getAttribute('href');
+    check('nested_404_recovers_to_root', recovery === '/' && (await plain.locator('meta[name=robots]').getAttribute('content')).includes('noindex'), recovery);
+    await crawler.close();
     const result = { status: 'PASS', source_sha: source, worktree_dirty: dirty, browser: await browser.version(), platform: process.platform, physical_phone: 'NOT EXECUTED; 360px viewport', checks, views: pages, notes: ['Fresh independent browser profiles. No user profile/cookies imported.', 'UI equality tested; scripted demonstration, no real sending/LLM.', 'Same-origin CSP POST negative is separate from no-data-request interaction checks (browser favicon revalidation is recorded separately).'] };
     await fs.writeFile(path.join(out, 'browser-results.json'), JSON.stringify(result, null, 2) + '\n');
     console.log(JSON.stringify({ status: result.status, checks: checks.length, browser: result.browser, source_sha: source, dirty, evidence: out }));

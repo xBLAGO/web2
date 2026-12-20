@@ -1,0 +1,35 @@
+# BLAGO (БЛАГО, xBLAGO)
+
+> БЛАГО — проект добровольной взаимопомощи. Люди сами решают, что рассказать о своей потребности, кому показать просьбу и готовы ли они помочь другому.
+
+Цель проекта — децентрализованное сообщество равноправных участников. Личный ИИ-агент разрабатывается для помощи в формулировке просьб. Сайт показывает вымышленный пример ремонта велосипеда без вызова модели, регистрации или отправки сообщения. Приём денег и продажа токенов на сайте отсутствуют.
+
+BLAGO is a mutual aid project in development. The public demo is scripted. Closed tests with fictional participants do not establish public access to the application.
+
+## По-русски
+
+- [БЛАГО](https://xblago.space/): от личного разговора к просьбе о помощи.
+- [Принципы проекта](https://xblago.space/ru/ru_description/): роль ИИ и решения человека.
+- [Как попробовать](https://xblago.space/ru/ru_log/): демонстрация и границы доступа.
+- [Ранние материалы](https://xblago.space/ru/ru_investors/): статус упоминаний токена xBLAGO.
+
+## English
+
+- [BLAGO](https://xblago.space/en/): try a fictional bicycle repair request.
+- [Project goals](https://xblago.space/en/en_description/): voluntary participation and the proposed AI assistant.
+- [Access](https://xblago.space/en/en_log/): public demo and closed tests.
+- [Earlier materials](https://xblago.space/en/en_investors/): obsolete token proposals.
+
+## हिंदी
+
+- [BLAGO का परिचय](https://xblago.space/in/): हिंदी में संक्षिप्त जानकारी।
+- [उद्देश्य](https://xblago.space/in/in_description/): आपसी मदद के सिद्धांत।
+- [डेमो](https://xblago.space/in/in_log/): रूसी और अंग्रेज़ी में उदाहरण।
+- [पुरानी जानकारी](https://xblago.space/in/in_investors/): टोकन और निवेश की स्थिति।
+
+## Sources
+
+- [Project principles](https://github.com/xBLAGO/space/blob/e707a19b0b98324ffd914a28b08601237cd6aea2/BLAGO_VISION.md): Russian-language vision document.
+- [Source code](https://github.com/xBLAGO/space): development repository.
+- [Interface proposal](https://github.com/xBLAGO/space/issues/55): the bicycle example and planned behaviour.
+- [Research archive](https://huggingface.co/datasets/xBLAGO/research-evidence): synthetic evidence and test limitations.

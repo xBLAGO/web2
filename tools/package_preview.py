@@ -9,7 +9,9 @@ with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
  for m in tar.getmembers():
   path=Path(m.name)
   if not m.isfile():continue
-  if path.parts[0] not in {'ru','en','in','css','js','fonts','img'} and m.name not in {'index.html','404.html','style.css','favicon.png','CNAME','sitemap.xml'}:continue
+  if path.parts[0] not in {'ru','en','in','css','js','fonts','img'}:
+   public={'index.html','404.html','style.css','favicon.png','CNAME','sitemap.xml','robots.txt','llms.txt'}
+   if m.name not in public and not (len(path.parts)==1 and path.match('openai-business-profile-*.html')):continue
   dest=site/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(tar.extractfile(m).read())
 files={str(f.relative_to(site)):hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(site.rglob('*')) if f.is_file()}
 manifest={'schema_version':1,'source_sha':sha,'publication':'NOT DEPLOYED','demo':'FICTIONAL; PAGE MEMORY ONLY','files_sha256':files}
