@@ -1,0 +1,11 @@
+# GitHub Pages builds from the repository root. Only publish the static site.
+exclude:
+  - README.md
+  - docs
+  - tests
+  - tools
+  - node_modules
+  - package.json
+  - package-lock.json
+  - test-results
+  - playwright-report

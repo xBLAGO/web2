@@ -1,0 +1,1432 @@
+{
+  "status": "PASS",
+  "source_sha": "10e9097c92f2d48771cbb6e5605f3a0fc7a3db3f",
+  "worktree_dirty": false,
+  "browser": "150.0.7871.125",
+  "platform": "darwin",
+  "physical_phone": "NOT EXECUTED; 360px viewport",
+  "checks": [
+    {
+      "name": "desktop_russian_primary",
+      "status": "PASS",
+      "actual": "ru"
+    },
+    {
+      "name": "desktop_start_visible_first_screen",
+      "status": "PASS",
+      "actual": {
+        "x": 72,
+        "y": 596.109375,
+        "width": 287.484375,
+        "height": 54
+      }
+    },
+    {
+      "name": "desktop_no_horizontal_scroll",
+      "status": "PASS",
+      "actual": 1440
+    },
+    {
+      "name": "desktop_keyboard_skip",
+      "status": "PASS",
+      "actual": "skip link focused"
+    },
+    {
+      "name": "desktop_visible_focus",
+      "status": "PASS",
+      "actual": {
+        "style": "solid",
+        "width": "3px"
+      }
+    },
+    {
+      "name": "desktop_fictional_notice",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_private_conversation",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_original_preview",
+      "status": "PASS",
+      "actual": "На детском велосипеде слетает цепь. Кто-нибудь из соседей может показать, как её поправить?"
+    },
+    {
+      "name": "desktop_audience_unambiguous",
+      "status": "PASS",
+      "actual": "Только соседи"
+    },
+    {
+      "name": "desktop_original_exact_final",
+      "status": "PASS",
+      "actual": "На детском велосипеде слетает цепь. Кто-нибудь из соседей может показать, как её поправить?"
+    },
+    {
+      "name": "desktop_voluntary_reply",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_first_reset",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_empty_text_blocked",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_old_confirmation_invalid_while_editing",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_custom_full_preview",
+      "status": "PASS",
+      "actual": "Помогите, пожалуйста, поправить цепь велосипеда.\nХочу научиться делать это сам."
+    },
+    {
+      "name": "desktop_still_private_before_confirm",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_custom_exact_final",
+      "status": "PASS",
+      "actual": "Помогите, пожалуйста, поправить цепь велосипеда.\nХочу научиться делать это сам."
+    },
+    {
+      "name": "desktop_about_anchor",
+      "status": "PASS",
+      "actual": "http://127.0.0.1:55059/#about"
+    },
+    {
+      "name": "desktop_complete_reset_no_custom_dom",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_unsafe_markup_is_only_text",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_no_browser_persistence",
+      "status": "PASS",
+      "actual": {
+        "local": [],
+        "session": [],
+        "cookie": "",
+        "databases": [],
+        "caches": [],
+        "serviceWorkers": 0,
+        "name": ""
+      }
+    },
+    {
+      "name": "desktop_no_user_text_in_url",
+      "status": "PASS",
+      "actual": "http://127.0.0.1:55059/#about"
+    },
+    {
+      "name": "desktop_no_interaction_data_requests",
+      "status": "PASS",
+      "actual": [
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "desktop_typed_marker_absent_from_requests",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_only_local_initial_resources",
+      "status": "PASS",
+      "actual": [
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "desktop_marker_cleared_on_reset",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_reset_restores_default_request",
+      "status": "PASS",
+      "actual": "На детском велосипеде слетает цепь. Кто-нибудь из соседей может показать, как её поправить?"
+    },
+    {
+      "name": "desktop_reload_starts_fresh",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "desktop_200percent_browser_font",
+      "status": "PASS",
+      "actual": "32px"
+    },
+    {
+      "name": "desktop_200percent_no_horizontal_scroll",
+      "status": "PASS",
+      "actual": {
+        "scroll": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "name": "desktop_no_runtime_errors",
+      "status": "PASS",
+      "actual": []
+    },
+    {
+      "name": "mobile_russian_primary",
+      "status": "PASS",
+      "actual": "ru"
+    },
+    {
+      "name": "mobile_start_visible_first_screen",
+      "status": "PASS",
+      "actual": {
+        "x": 20,
+        "y": 457.09375,
+        "width": 320,
+        "height": 54
+      }
+    },
+    {
+      "name": "mobile_no_horizontal_scroll",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "mobile_keyboard_skip",
+      "status": "PASS",
+      "actual": "skip link focused"
+    },
+    {
+      "name": "mobile_visible_focus",
+      "status": "PASS",
+      "actual": {
+        "style": "solid",
+        "width": "3px"
+      }
+    },
+    {
+      "name": "mobile_fictional_notice",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_private_conversation",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_original_preview",
+      "status": "PASS",
+      "actual": "На детском велосипеде слетает цепь. Кто-нибудь из соседей может показать, как её поправить?"
+    },
+    {
+      "name": "mobile_audience_unambiguous",
+      "status": "PASS",
+      "actual": "Только соседи"
+    },
+    {
+      "name": "mobile_original_exact_final",
+      "status": "PASS",
+      "actual": "На детском велосипеде слетает цепь. Кто-нибудь из соседей может показать, как её поправить?"
+    },
+    {
+      "name": "mobile_voluntary_reply",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_first_reset",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_empty_text_blocked",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_old_confirmation_invalid_while_editing",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_custom_full_preview",
+      "status": "PASS",
+      "actual": "Помогите, пожалуйста, поправить цепь велосипеда.\nХочу научиться делать это сам."
+    },
+    {
+      "name": "mobile_still_private_before_confirm",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_custom_exact_final",
+      "status": "PASS",
+      "actual": "Помогите, пожалуйста, поправить цепь велосипеда.\nХочу научиться делать это сам."
+    },
+    {
+      "name": "mobile_about_anchor",
+      "status": "PASS",
+      "actual": "http://127.0.0.1:55059/#about"
+    },
+    {
+      "name": "mobile_complete_reset_no_custom_dom",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_unsafe_markup_is_only_text",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_no_browser_persistence",
+      "status": "PASS",
+      "actual": {
+        "local": [],
+        "session": [],
+        "cookie": "",
+        "databases": [],
+        "caches": [],
+        "serviceWorkers": 0,
+        "name": ""
+      }
+    },
+    {
+      "name": "mobile_no_user_text_in_url",
+      "status": "PASS",
+      "actual": "http://127.0.0.1:55059/#about"
+    },
+    {
+      "name": "mobile_no_interaction_data_requests",
+      "status": "PASS",
+      "actual": [
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "mobile_typed_marker_absent_from_requests",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_only_local_initial_resources",
+      "status": "PASS",
+      "actual": [
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "mobile_marker_cleared_on_reset",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_reset_restores_default_request",
+      "status": "PASS",
+      "actual": "На детском велосипеде слетает цепь. Кто-нибудь из соседей может показать, как её поправить?"
+    },
+    {
+      "name": "mobile_reload_starts_fresh",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "mobile_200percent_browser_font",
+      "status": "PASS",
+      "actual": "32px"
+    },
+    {
+      "name": "mobile_200percent_no_horizontal_scroll",
+      "status": "PASS",
+      "actual": {
+        "scroll": 360,
+        "viewport": 360
+      }
+    },
+    {
+      "name": "mobile_no_runtime_errors",
+      "status": "PASS",
+      "actual": []
+    },
+    {
+      "name": "route_index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "БЛАГО — помощь начинается с разговора"
+      }
+    },
+    {
+      "name": "width_index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_ru/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "БЛАГО — помощь начинается с разговора"
+      }
+    },
+    {
+      "name": "width_ru/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_ru/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_ru/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_ru/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_en/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "BLAGO — help begins with a conversation"
+      }
+    },
+    {
+      "name": "width_en/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_en/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_en/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_en/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_in/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "BLAGO — एक-दूसरे की मदद"
+      }
+    },
+    {
+      "name": "width_in/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_in/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_in/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_in/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_en/en_home/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "BLAGO — help begins with a conversation"
+      }
+    },
+    {
+      "name": "width_en/en_home/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_en/en_home/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_home/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_home/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_404.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "Такой страницы здесь нет / BLAGO"
+      }
+    },
+    {
+      "name": "width_404.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_404.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_404.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_404.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_ru/ru_home/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "БЛАГО — помощь начинается с разговора"
+      }
+    },
+    {
+      "name": "width_ru/ru_home/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_ru/ru_home/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_home/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_home/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_ru/ru_description/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "Зачем мы создаём БЛАГО / BLAGO"
+      }
+    },
+    {
+      "name": "width_ru/ru_description/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_ru/ru_description/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_description/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_description/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_description/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_description/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_description/index.html"
+      }
+    },
+    {
+      "name": "route_ru/ru_investors/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "О деньгах и ранних материалах / BLAGO"
+      }
+    },
+    {
+      "name": "width_ru/ru_investors/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_ru/ru_investors/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_investors/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_investors/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_investors/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_investors/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_investors/index.html"
+      }
+    },
+    {
+      "name": "route_ru/ru_log/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "Как попробовать БЛАГО / BLAGO"
+      }
+    },
+    {
+      "name": "width_ru/ru_log/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_ru/ru_log/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_log/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_log/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_log/index.html"
+      }
+    },
+    {
+      "name": "language_ru/ru_log/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_log/index.html"
+      }
+    },
+    {
+      "name": "route_en/en_description/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "Why we are building BLAGO / BLAGO"
+      }
+    },
+    {
+      "name": "width_en/en_description/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_en/en_description/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_description/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_description/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_description/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_description/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_description/index.html"
+      }
+    },
+    {
+      "name": "route_en/en_investors/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "Money and earlier materials / BLAGO"
+      }
+    },
+    {
+      "name": "width_en/en_investors/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_en/en_investors/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_investors/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_investors/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_investors/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_investors/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_investors/index.html"
+      }
+    },
+    {
+      "name": "route_en/en_log/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "How to try BLAGO / BLAGO"
+      }
+    },
+    {
+      "name": "width_en/en_log/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_en/en_log/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_log/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_log/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_log/index.html"
+      }
+    },
+    {
+      "name": "language_en/en_log/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_log/index.html"
+      }
+    },
+    {
+      "name": "route_in/in_home/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "BLAGO — एक-दूसरे की मदद"
+      }
+    },
+    {
+      "name": "width_in/in_home/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_in/in_home/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_home/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_home/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/index.html"
+      }
+    },
+    {
+      "name": "route_in/in_description/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "BLAGO — एक-दूसरे की मदद"
+      }
+    },
+    {
+      "name": "width_in/in_description/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_in/in_description/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_description/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_description/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_description/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_description/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_description/index.html"
+      }
+    },
+    {
+      "name": "route_in/in_investors/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "BLAGO — एक-दूसरे की मदद"
+      }
+    },
+    {
+      "name": "width_in/in_investors/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_in/in_investors/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_investors/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_investors/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_investors/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_investors/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_investors/index.html"
+      }
+    },
+    {
+      "name": "route_in/in_log/index.html",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "title": "BLAGO — एक-दूसरे की मदद"
+      }
+    },
+    {
+      "name": "width_in/in_log/index.html",
+      "status": "PASS",
+      "actual": 360
+    },
+    {
+      "name": "language_in/in_log/index.html_ru",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/ru/ru_log/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_log/index.html_en",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/en/en_log/index.html"
+      }
+    },
+    {
+      "name": "language_in/in_log/index.html_hi",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "href": "http://127.0.0.1:55059/in/in_log/index.html"
+      }
+    },
+    {
+      "name": "english_demo_exact",
+      "status": "PASS",
+      "actual": "The chain keeps slipping off a child’s bicycle. Could a neighbour show me how to adjust it?"
+    },
+    {
+      "name": "CSP_blocks_even_same_origin_data_submission",
+      "status": "PASS",
+      "actual": true
+    }
+  ],
+  "views": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "width": 360,
+      "height": 800,
+      "requests": [
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/css/site.css",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/js/demo.js",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/img/bicycle.svg",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/fonts/RobotoSlab-Regular/roboto-slab.woff2",
+          "method": "GET",
+          "body": null
+        },
+        {
+          "url": "http://127.0.0.1:55059/favicon.png",
+          "method": "GET",
+          "body": null
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Fresh independent browser profiles. No user profile/cookies imported.",
+    "UI equality tested; scripted demonstration, no real sending/LLM.",
+    "Same-origin CSP POST negative is separate from no-data-request interaction checks (browser favicon revalidation is recorded separately)."
+  ]
+}
