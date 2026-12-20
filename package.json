@@ -1,0 +1,14 @@
+{
+  "name": "blago-web2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static BLAGO website; dev-only browser checks, no runtime dependencies",
+  "scripts": {
+    "build": "python3 tools/build_site.py",
+    "test": "node tests/browser-check.cjs",
+    "check": "python3 tools/check_site.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

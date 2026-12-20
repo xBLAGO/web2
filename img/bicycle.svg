@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" role="img">
+  <title>Детский велосипед с цепью, которой нужна небольшая помощь</title>
+  <defs>
+    <pattern id="spokes" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#aaa88f"/></pattern>
+  </defs>
+  <ellipse cx="387" cy="464" rx="318" ry="17" fill="#c5cbb8" opacity=".55"/>
+  <path d="M48 446h665" stroke="#b5bea9" stroke-width="2"/>
+  <g fill="#f6f1e7" stroke="#243e35" stroke-width="13">
+    <circle cx="193" cy="333" r="122"/><circle cx="583" cy="333" r="122"/>
+  </g>
+  <g fill="none" stroke="#829382" stroke-width="1.5">
+    <circle cx="193" cy="333" r="107"/><circle cx="583" cy="333" r="107"/>
+    <path d="M193 224v218m-109-109h218m-186-77 154 154m-154 0 154-154M583 224v218m-109-109h218m-186-77 154 154m-154 0 154-154"/>
+    <path d="m151 233 84 200m-142-142 200 84m-200 0 200-84m-142 142 84-200m306 0 84 200m-142-142 200 84m-200 0 200-84m-142 142 84-200"/>
+  </g>
+  <g stroke="#e36942" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m193 333 106-147 63 148H193l59-93h262L362 334" stroke-width="16"/>
+    <path d="m299 186-5-22m220 77-21-81m21 81 69 92" stroke-width="16"/>
+    <path d="m258 228 34 83h68l120-70" stroke="#bf4f32" stroke-width="4"/>
+  </g>
+  <path d="m298 185-18-49m213 24-14-51 52-5 16 17" fill="none" stroke="#2b4439" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 127h76q10 0 8 12l-54 6-30-6q-8-5 0-12" fill="#263d33"/>
+  <path d="m520 104 29 18" stroke="#c5895d" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="362" cy="334" r="31" fill="#e9dfcc" stroke="#263e34" stroke-width="5"/>
+  <circle cx="193" cy="333" r="12" fill="#e9dfcc" stroke="#263e34" stroke-width="4"/>
+  <path d="M193 320q74-2 149-7m-150 34q71 28 154 9" stroke="#465449" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 7"/>
+  <path d="m362 334 24 38m-24-38-22-35m32 75h32m-80-79h28" stroke="#263e34" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="583" cy="333" r="9" fill="#c78151"/><circle cx="193" cy="333" r="6" fill="#c78151"/>
+  <path d="M76 294q29-90 117-91 54-2 92 35M479 259q42-57 106-56 69 2 103 56" fill="none" stroke="#3b6650" stroke-width="8" stroke-linecap="round"/>
+  <path d="M159 199h-37m2-7v17" stroke="#e36942" stroke-width="5" stroke-linecap="round"/>
+  <path d="m569 159 12 31m-1-15 45-5 5 17-46 6" fill="#e9dfcc" stroke="#263e34" stroke-width="3"/>
+  <path d="M217 373q-10 23 8 31m-3-4 10 2m-10-2-3-10" fill="none" stroke="#b95236" stroke-width="3" stroke-linecap="round"/>
+</svg>

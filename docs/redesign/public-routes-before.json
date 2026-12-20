@@ -1,0 +1,90 @@
+{
+  "base_sha": "df8353742e39eb56e5be0527b10f1acace2f68ec",
+  "mode": "read-only GET; no forms/actions",
+  "routes": [
+    {
+      "old_file": "en/en_description/index.html",
+      "url": "https://xblago.space/en/en_description/",
+      "status": 200,
+      "final_url": "https://xblago.space/en/en_description/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "en/en_investors/index.html",
+      "url": "https://xblago.space/en/en_investors/",
+      "status": 200,
+      "final_url": "https://xblago.space/en/en_investors/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "en/en_log/index.html",
+      "url": "https://xblago.space/en/en_log/",
+      "status": 200,
+      "final_url": "https://xblago.space/en/en_log/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "in/in_description/index.html",
+      "url": "https://xblago.space/in/in_description/",
+      "status": 200,
+      "final_url": "https://xblago.space/in/in_description/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "in/in_home/index.html",
+      "url": "https://xblago.space/in/in_home/",
+      "status": 200,
+      "final_url": "https://xblago.space/in/in_home/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "in/in_investors/index.html",
+      "url": "https://xblago.space/in/in_investors/",
+      "status": 200,
+      "final_url": "https://xblago.space/in/in_investors/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "in/in_log/index.html",
+      "url": "https://xblago.space/in/in_log/",
+      "status": 200,
+      "final_url": "https://xblago.space/in/in_log/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "index.html",
+      "url": "https://xblago.space/",
+      "status": 200,
+      "final_url": "https://xblago.space/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "ru/ru_description/index.html",
+      "url": "https://xblago.space/ru/ru_description/",
+      "status": 200,
+      "final_url": "https://xblago.space/ru/ru_description/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "ru/ru_home/index.html",
+      "url": "https://xblago.space/ru/ru_home/",
+      "status": 200,
+      "final_url": "https://xblago.space/ru/ru_home/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "ru/ru_investors/index.html",
+      "url": "https://xblago.space/ru/ru_investors/",
+      "status": 200,
+      "final_url": "https://xblago.space/ru/ru_investors/",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "old_file": "ru/ru_log/index.html",
+      "url": "https://xblago.space/ru/ru_log/",
+      "status": 200,
+      "final_url": "https://xblago.space/ru/ru_log/",
+      "content_type": "text/html; charset=utf-8"
+    }
+  ]
+}
