@@ -140,6 +140,25 @@ def check_metadata(p, expected):
     assert site["@type"] == "WebSite" and site["url"] == ORIGIN + "/"
     assert site["publisher"]["@id"] == project["@id"] and "Organization" in project["@type"]
     assert (ROOT / urlsplit(project["logo"]).path[1:]).is_file()
+    assert "https://medium.com/@xblago" in project["sameAs"], p.path
+
+
+def check_project_links(p, kind):
+    if kind not in ("home", "description"):
+        return
+    links = {urljoin(ORIGIN + "/" + p.path, link) for link in p.links}
+    docs = "https://github.com/xBLAGO/docs"
+    assert "https://medium.com/@xblago" in links, p.path
+    assert (docs + "/blob/main/README.ru.md" if p.lang == "ru" else docs) in links, p.path
+    if kind == "description" or p.lang != "hi":
+        template = "ru" if p.lang == "ru" else "en"
+        assert "feedback" in p.ids and f"{docs}/issues/new?template=idea-{template}.md" in links, p.path
+    if p.lang != "hi":
+        if kind == "home":
+            assert ORIGIN + "/img/earth.svg" in links, p.path
+            assert p.ids.index("why") < p.ids.index("demo") < p.ids.index("about"), p.path
+        else:
+            assert "https://xblago.medium.com/blago-meta-space-a5094eafde76" in links, p.path
 
 
 def check_indexes(canonicals):
@@ -190,6 +209,7 @@ def main():
         route = name.removesuffix("index.html")
         canonical = ORIGIN + "/" + aliases.get(route, route)
         check_metadata(p, canonical)
+        check_project_links(p, build_site.ROUTES[name][1])
         if name != "404.html" and route not in aliases:
             canonical_pages[canonical] = p
 

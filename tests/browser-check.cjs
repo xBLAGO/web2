@@ -56,6 +56,11 @@ async function run() {
       await page.waitForLoadState('networkidle');
       await checkDevanagari(page, '.languages a[lang="hi"]', name + '_hindi_switch_font');
       check(name + '_russian_primary', await page.locator('html').getAttribute('lang') === 'ru', 'ru');
+      const globe = await page.locator('img.planet').evaluate(el => el.complete && el.naturalWidth > 0);
+      check(name + '_globe_loaded', globe, globe);
+      const mission = page.getByRole('link', { name: 'О замысле', exact: true });
+      const missionBox = await mission.boundingBox();
+      check(name + '_vision_visible_first_screen', missionBox.y >= 0 && missionBox.y + missionBox.height <= height, missionBox);
       const cta = page.getByRole('link', { name: 'Посмотреть, как это работает' });
       const box = await cta.boundingBox();
       check(name + '_start_visible_first_screen', box.y + box.height <= height && box.y >= 0, box);
@@ -178,6 +183,15 @@ async function run() {
       const data = JSON.parse(await plain.locator('head script[type="application/ld+json"]').textContent());
       check('static_identity_' + path, canonical === url && data['@graph'].some(item => item['@id'] === url + '#webpage'
         && item.url === url) && await plain.locator('head link[hreflang]').count() === 4, canonical);
+      const headlines = { '/': 'Мы все соседи на Земле.', '/en/': 'We are all neighbours on Earth.', '/in/': 'हम सब इस धरती पर पड़ोसी हैं।' };
+      if (headlines[path]) {
+        const headline = (await plain.locator('main h1').innerText()).replace(/\s+/g, ' ').trim();
+        check('global_mission_' + path, headline === headlines[path], headline);
+      }
+      if (path.endsWith('_description/')) {
+        const feedback = plain.locator('#feedback');
+        check('public_discussion_' + path, await feedback.locator('a').isVisible() && await feedback.locator('p').isVisible(), path);
+      }
     }
     check('crawler_resources_local', paths.every(url => new URL(url).origin === s.origin), paths);
     for (const file of ['robots.txt', 'llms.txt', 'img/share-ru.png', 'img/share-en.png', 'img/share-hi.png']) {

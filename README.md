@@ -1,6 +1,14 @@
-# БЛАГО · открытая демонстрация взаимопомощи
+# БЛАГО · Мы все соседи на Земле
 
-На [xblago.space](https://xblago.space/) подготовлен пример просьбы о ремонте велосипеда. Участники вымышлены. Введённый текст остаётся в памяти страницы. Пример работает без регистрации, внешней модели, аналитики и отправки сообщений.
+[Русский](https://xblago.space/) · [English](https://xblago.space/en/) · [हिंदी](https://xblago.space/in/) · [Принципы БЛАГО](https://github.com/xBLAGO/docs/blob/main/README.ru.md) · [Публикации Романа Малоева](https://medium.com/@xblago)
+
+**БЛАГО — проект всемирного децентрализованного сообщества равноправных людей.** Мы исследуем, как люди из разных стран могут вместе удовлетворять потребности без обязательных денежных расчётов, делиться знаниями и управлять общими ресурсами. Личный ИИ-агент мог бы найти тех, кто разрешил обратиться к ним по конкретной теме. Каждый решает сам, сможет ли он помочь в этот раз.
+
+**BLAGO aims to build a worldwide, decentralised community of equals.** We want to see how people can share knowledge, time and resources across borders. Each person chooses when to help. Read the [project overview](https://github.com/xBLAGO/docs) or [suggest a fictional example](https://github.com/xBLAGO/docs/issues/new?template=idea-en.md).
+
+В [описании проекта](https://xblago.space/ru/ru_description/) рассказываем, как из одного урока по ремонту велосипеда может вырасти общая мастерская. В [демонстрации](https://xblago.space/#demo) можно отредактировать вымышленную просьбу. Текст остаётся в памяти страницы. Регистрации, вызова ИИ, аналитики и отправки сообщений нет.
+
+[Предложите своё общее дело или укажите слабое место в замысле](https://github.com/xBLAGO/docs/issues/new?template=idea-ru.md). Обсуждение публичное. Для примеров используйте вымышленные ситуации без личных данных.
 
 ## Страницы и индексация
 
@@ -25,7 +33,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Для проверки в Chrome выполните `npm ci`, затем `npm test`. На Linux задайте `CHROME_EXECUTABLE` с путём к Chrome. Сценарии включают ширину 360 px, увеличение шрифта, доступ с клавиатуры, приватность демо и просмотр страниц из карты без JavaScript.
 
-Три карточки 1200 × 630 используют [иллюстрацию велосипеда](img/bicycle.svg). Для изменения композиции отредактируйте [tools/share_cards.cjs](tools/share_cards.cjs) и выполните `node tools/share_cards.cjs`. Для этого нужны Inkscape 1.4 и шрифты DejaVu Sans, Noto Serif и Noto Serif Devanagari. Проверьте вёрстку всех трёх PNG. Обычная сборка использует готовые файлы.
+На главной странице и трёх карточках 1200 × 630 изображена [Земля без границ](img/earth.svg). Очертания материков взяты из Natural Earth через QGIS. Связи на рисунке условны. Для изменения композиции карточек отредактируйте [tools/share_cards.cjs](tools/share_cards.cjs) и выполните `node tools/share_cards.cjs`. Для этого нужны Inkscape 1.4 и шрифты DejaVu Sans, Noto Serif и Noto Serif Devanagari. Проверьте вёрстку всех трёх PNG. Обычная сборка использует готовые файлы.
 
 ## Публикация и проверка
 
