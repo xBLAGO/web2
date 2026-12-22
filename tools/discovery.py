@@ -8,7 +8,11 @@ LANGUAGES = {"ru": "ru_RU", "en": "en_GB", "hi": "hi_IN"}
 HOME = {"ru": "index.html", "en": "en/index.html", "hi": "in/index.html"}
 SUFFIX = {"description": "description", "access": "log", "finance": "investors"}
 SOURCE = "https://github.com/xBLAGO/space"
-VISION = SOURCE + "/blob/e707a19b0b98324ffd914a28b08601237cd6aea2/BLAGO_VISION.md"
+DOCS = "https://github.com/xBLAGO/docs"
+MEDIUM = "https://medium.com/@xblago"
+ESSAY = "https://xblago.medium.com/blago-meta-space-a5094eafde76"
+ENVIRONMENT = "https://telegra.ph/Well-being-environment-02-24"
+VISION = SOURCE + "/blob/02b90d9956638ef5c0725771eeccfd048df4e883/BLAGO_VISION.md"
 RESEARCH = "https://huggingface.co/datasets/xBLAGO/research-evidence"
 ARCHIVE_LABEL = {"ru": "Архив исследований", "en": "Research archive", "hi": "शोध संग्रह"}
 
@@ -16,12 +20,12 @@ ARCHIVE_LABEL = {"ru": "Архив исследований", "en": "Research ar
 COPY = {
     "ru": {
         "home": (
-            "БЛАГО (BLAGO) — взаимопомощь и личный ИИ-агент",
-            "БЛАГО — проект добровольной взаимопомощи. На примере ремонта велосипеда попробуйте составить просьбу и увидеть, что прочтёт сосед. Без регистрации и отправки.",
+            "БЛАГО (BLAGO) — мы все соседи на Земле",
+            "БЛАГО — проект всемирного сообщества равных. Мы исследуем, как личные ИИ-агенты помогут людям из разных стран делиться знаниями, временем и ресурсами.",
         ),
         "description": (
-            "Как устроен проект БЛАГО — люди, знания и ресурсы",
-            "Зачем БЛАГО разрабатывает личного ИИ-агента, как человек выбирает текст и адресатов просьбы и почему помощь остаётся добровольной.",
+            "Зачем БЛАГО создаёт децентрализованное сообщество",
+            "Замысел Романа Малоева, добровольная помощь и коллективная память. Как люди могут принимать общие решения и удовлетворять потребности без денежных расчётов.",
         ),
         "access": (
             "Как попробовать БЛАГО без регистрации",
@@ -34,12 +38,12 @@ COPY = {
     },
     "en": {
         "home": (
-            "BLAGO — mutual aid and a personal AI assistant",
-            "BLAGO is a voluntary mutual aid project. Try drafting a bicycle repair request and preview what a neighbour would see. No sign-up or real messages.",
+            "BLAGO — We are all neighbours on Earth",
+            "BLAGO aims to build a global community of equals. Explore how personal AI assistants could help people share time, knowledge and resources across borders.",
         ),
         "description": (
-            "How BLAGO connects people, skills and resources",
-            "Explore the goals of BLAGO, the proposed role of a personal AI assistant and how people decide what to share, who sees a request and whether to help.",
+            "Why BLAGO is building a decentralised global community",
+            "Explore Roman Maloev’s vision for BLAGO, voluntary cooperation and shared decisions. How could people meet everyday needs without money changing hands?",
         ),
         "access": (
             "How to try BLAGO without an account",
@@ -52,8 +56,8 @@ COPY = {
     },
     "hi": {
         "home": (
-            "BLAGO — स्वैच्छिक आपसी मदद का प्रोजेक्ट",
-            "BLAGO का हिंदी परिचय पढ़ें। साइकिल की मरम्मत के उदाहरण से जानें कि मदद का अनुरोध कैसे तैयार होता है। पूरा डेमो रूसी और अंग्रेज़ी में है।",
+            "BLAGO — हम सब इस धरती पर पड़ोसी हैं",
+            "BLAGO का लक्ष्य दुनिया भर के लोगों को समान अधिकारों के साथ जोड़ना है ताकि वे अपना समय, ज्ञान और संसाधन स्वेच्छा से साझा कर सकें।",
         ),
         "description": (
             "BLAGO का उद्देश्य और आपसी मदद के सिद्धांत",
@@ -70,9 +74,9 @@ COPY = {
     },
 }
 IMAGE_ALT = {
-    "ru": "БЛАГО — помощь начинается с разговора. Детский велосипед.",
-    "en": "BLAGO — help begins with a conversation. A child’s bicycle.",
-    "hi": "BLAGO — एक-दूसरे की मदद। बच्चों की साइकिल।",
+    "ru": "БЛАГО. Мы все соседи на Земле. Земной шар без границ.",
+    "en": "BLAGO. We are all neighbours on Earth. A globe without borders.",
+    "hi": "BLAGO। हम सब इस धरती पर पड़ोसी हैं। बिना सीमाओं की पृथ्वी।",
 }
 
 
@@ -97,7 +101,9 @@ def graph(lang, kind, title, description, image):
     project = {
         "@type": ["Organization", "Project"], "@id": root + "#project",
         "name": "BLAGO", "alternateName": ["БЛАГО", "xBLAGO"], "url": root,
-        "logo": root + "img/newLOGO.png", "sameAs": ["https://github.com/xBLAGO"],
+        "logo": root + "img/newLOGO.png", "sameAs": ["https://github.com/xBLAGO", MEDIUM],
+        "description": COPY[lang]["home"][1],
+        "founder": {"@type": "Person", "name": "Roman Maloev", "alternateName": "Роман Малоев"},
     }
     site = {
         "@type": "WebSite", "@id": root + "#website", "url": root,
@@ -163,38 +169,44 @@ def directory_files():
         "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n",
         "llms.txt": f"""# BLAGO (БЛАГО, xBLAGO)
 
-> БЛАГО — проект добровольной взаимопомощи. Люди сами решают, что рассказать о своей потребности, кому показать просьбу и готовы ли они помочь другому.
+> БЛАГО — проект всемирного децентрализованного сообщества равноправных людей. Мы исследуем, как вместе удовлетворять потребности без обязательных денежных расчётов, делиться знаниями и создавать общие ресурсы.
 
-Цель проекта — децентрализованное сообщество равноправных участников. Личный ИИ-агент разрабатывается для помощи в формулировке просьб. Сайт показывает вымышленный пример ремонта велосипеда без вызова модели, регистрации или отправки сообщения. Приём денег и продажа токенов на сайте отсутствуют.
+Автор замысла — Роман Малоев. Личный ИИ-агент задуман как помощник в планировании и добровольном сотрудничестве. Навык, разрешение обратиться, согласие на конкретное дело и результат различаются. Участники сами определяют правила. Размер вклада не даёт преимуществ.
 
-BLAGO is a mutual aid project in development. The public demo is scripted. Closed tests with fictional participants do not establish public access to the application.
+BLAGO aims to build a decentralised global community of equals. People could share time, knowledge and resources across borders. Permission to ask can be withdrawn. Each task requires a separate choice. Personal AI assistants and collective decision-making are under development.
+
+Сайт показывает вымышленную просьбу о ремонте велосипеда. Регистрации, вызова ИИ, поиска участников, сбора намерений и отправки сообщений нет. BLAGO is a project in development. Its scripted demo does not connect real people, raise money, sell tokens or offer investments. Early publications document the evolution of the idea.
 
 ## По-русски
 
-- [БЛАГО]({url("ru", "home")}): от личного разговора к просьбе о помощи.
-- [Принципы проекта]({url("ru", "description")}): роль ИИ и решения человека.
-- [Как попробовать]({url("ru", "access")}): демонстрация и границы доступа.
-- [Ранние материалы]({url("ru", "finance")}): статус упоминаний токена xBLAGO.
+- [БЛАГО]({url("ru", "home")}) — от личной потребности к общему делу людей из разных стран.
+- [Принципы проекта]({url("ru", "description")}) — роль ИИ и решения человека.
+- [Как попробовать]({url("ru", "access")}) — демонстрация и границы доступа.
+- [Ранние материалы]({url("ru", "finance")}) — статус упоминаний токена xBLAGO.
 
 ## English
 
-- [BLAGO]({url("en", "home")}): try a fictional bicycle repair request.
-- [Project goals]({url("en", "description")}): voluntary participation and the proposed AI assistant.
-- [Access]({url("en", "access")}): public demo and closed tests.
-- [Earlier materials]({url("en", "finance")}): obsolete token proposals.
+- [BLAGO]({url("en", "home")}) — global vision and a fictional example of mutual help.
+- [Project goals]({url("en", "description")}) — voluntary participation and the proposed AI assistant.
+- [Access]({url("en", "access")}) — public demo and closed tests.
+- [Earlier materials]({url("en", "finance")}) — obsolete token proposals.
 
 ## हिंदी
 
-- [BLAGO का परिचय]({url("hi", "home")}): हिंदी में संक्षिप्त जानकारी।
-- [उद्देश्य]({url("hi", "description")}): आपसी मदद के सिद्धांत।
-- [डेमो]({url("hi", "access")}): रूसी और अंग्रेज़ी में उदाहरण।
-- [पुरानी जानकारी]({url("hi", "finance")}): टोकन और निवेश की स्थिति।
+- [BLAGO का परिचय]({url("hi", "home")}) — हिंदी में संक्षिप्त जानकारी।
+- [उद्देश्य]({url("hi", "description")}) — आपसी मदद के सिद्धांत।
+- [डेमो]({url("hi", "access")}) — रूसी और अंग्रेज़ी में उदाहरण।
+- [पुरानी जानकारी]({url("hi", "finance")}) — टोकन और निवेश की स्थिति।
 
 ## Sources
 
-- [Project principles]({VISION}): Russian-language vision document.
-- [Source code]({SOURCE}): development repository.
-- [Interface proposal]({SOURCE}/issues/55): the bicycle example and planned behaviour.
-- [Research archive]({RESEARCH}): synthetic evidence and test limitations.
+- [BLAGO overview]({DOCS}) — project principles, status and public discussion in English and Russian.
+- [Medium]({MEDIUM}) — publication archive, including historical proposals.
+- [Founding essay]({ESSAY}) — Roman Maloev’s December 2021 vision.
+- [Well-being environment]({ENVIRONMENT}) — a proposal for a self-governing community.
+- [Project principles]({VISION}) — Russian-language vision document.
+- [Source code]({SOURCE}) — development repository.
+- [Interface proposal]({SOURCE}/issues/55) — the bicycle example and planned behaviour.
+- [Research archive]({RESEARCH}) — synthetic evidence and test limitations.
 """,
     }
